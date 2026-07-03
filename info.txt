@@ -1,0 +1,6 @@
+name: Ibrahim
+age: 22
+name: Sakina
+age: 51
+name: Moix
+age: 56
