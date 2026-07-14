@@ -1,0 +1,4 @@
+NAME:mohammed | PHONE:123456789 | EMAIL:mohammed@gmail.com
+NAME:burhanuddin | PHONE:123456789 | EMAIL:burhanuddin@gmail.com
+NAME:ibrahim boot | PHONE:123456789 | EMAIL:bootwala@gmail.com
+NAME:Ibrahim bhalgam | PHONE:123456789 | EMAIL:bhalgamwala@gmail.com

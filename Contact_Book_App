@@ -1,0 +1,54 @@
+def add_contact(name , phone , email):
+    with open ("contacts.txt","a",encoding = "utf-8") as file:
+        file.write(f"NAME:{name} | PHONE:{phone} | EMAIL:{email}\n")
+
+def view_contacts():
+    with open ("contacts.txt","r",encoding = "utf-8") as file:
+        contacts = file.readlines()
+        for index, contact in enumerate(contacts,1):
+            print(f"{index}. {contact}")
+
+def search_contact():
+    with open ("contacts.txt","r",encoding = "utf-8") as file:
+        lines = file.readlines()
+        name = input("Enter the name you want to search:")
+        for line in lines:
+            if name in line:
+                print(line)
+
+def delete_contact(contact_number):
+    with open ("contacts.txt","r",encoding = "utf-8") as file:
+        contacts = file.readlines()
+        contacts.pop(contact_number - 1)
+
+    with open ("contacts.txt","w",encoding = "utf-8") as file:
+        file.writelines(contacts)
+
+def main():
+    while True:
+        print("=== CONTACT BOOK ===")
+        print("1.Add contact")
+        print("2.View all contacts") 
+        print("3.Search contact")
+        print("4.Delete contact")
+        print("5.Exit")
+        choice = input("Enter your choice:")
+
+        if choice == "1":
+            name=input("\nEnter the contact's name:") 
+            phone=input("\nEnter the contact's phone number:")
+            email=input("\nEnter the contact's email:")    
+            add_contact(name, phone, email)
+        elif choice =="2":
+            view_contacts()
+        elif choice == "3":
+            search_contact()        
+        elif choice =="4":
+            view_contacts()
+            contact_number=int(input("Enter the contact number you want to delete:"))
+            delete_contact(contact_number)
+        elif choice == "5":
+            print("Thank you amigo")
+            break
+
+main()
