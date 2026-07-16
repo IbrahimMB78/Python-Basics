@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 import requests
+import os
 
 app = Flask(__name__)
 
@@ -8,7 +9,7 @@ def home():
     weather = None
     if request.method == "POST":
         city = request.form["city"]
-        api_key = "Enter your Api key"
+        api_key =os.environ.get("API_KEY")
         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
         response = requests.get(url)
         data = response.json()
